@@ -40,7 +40,7 @@ function NewThesis() {
     if (approve) ws.approveThesis(t.id);
     if (position.has) ws.updateCoverage(ticker, { positionStatus: "active", status: "active" });
     toast(approve ? "Thesis approved — immutable baseline saved" : "Draft saved", "pos");
-    router.push(`/thesis/${t.id}`);
+    router.push(`/thesis/view?id=${t.id}`);
   };
   return (
     <div className="pb-6">

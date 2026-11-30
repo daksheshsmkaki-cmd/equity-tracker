@@ -82,7 +82,7 @@ export default function CatalystsPage() {
             <tbody>
               {ws.catalysts.map((c) => (
                 <tr key={c.id}>
-                  <td className="font-mono text-xs"><Link href={`/company/${encodeURIComponent(c.ticker)}`}>{c.ticker}</Link></td>
+                  <td className="font-mono text-xs"><Link href={`/company?t=${encodeURIComponent(c.ticker)}`}>{c.ticker}</Link></td>
                   <td className="max-w-[220px] truncate" title={c.name}>{c.name}</td>
                   <td className="text-xs text-muted">{c.type.replace(/_/g, " ")}</td>
                   <td className="text-xs">{fmtDate(c.expectedStart)} – {fmtDate(c.expectedEnd)}</td>

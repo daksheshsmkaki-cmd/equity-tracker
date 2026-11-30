@@ -4,6 +4,8 @@ An institutional-style equity research workspace for financial analysis, interac
 
 Independent personal project by Dakshesh Kaki, inspired by research work at the Gator Student Investment Fund (GSIF). Not an official GSIF or University of Florida product.
 
+**Live demo:** https://daksheshsmkaki-cmd.github.io/equity-tracker/ (GitHub Pages, static build — see below)
+
 ![Research overview](docs/screenshots/01-research-overview.png)
 
 ## The research problem
@@ -83,6 +85,9 @@ npm run verify
 `npm run verify` runs lint, typecheck, unit/integration tests and the production build. Run the browser tests with `npx playwright test`. Actual results are recorded in [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md).
 
 ## Deployment
+
+**GitHub Pages (live demo).** `.github/workflows/pages.yml` runs `npm run build:pages` on every push to `main` and publishes a static export. Server routes don't run on Pages, so on that site: SEC statements come from the bundled snapshots (HCA, UHS, THC, CYH), the Claude panel uses its labelled deterministic demo, there is no live SEC search or market-data proxy, and the private workspace / scheduled monitor are unavailable. Everything else — model lab, recalculation, exports, theses, rules, replay — runs fully in the browser.
+
 
 See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). The web app is designed for Vercel, the database for Supabase, and the workbook worker for any container host. **This project has not been deployed;** the instructions there are the exact steps.
 

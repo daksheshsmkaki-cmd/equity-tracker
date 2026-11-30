@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useParams, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { ChevronLeft, Sparkles } from "lucide-react";
 import { useWorkbench } from "@/features/workbooks/useWorkbench";
@@ -20,8 +20,8 @@ import { describeCell } from "@/lib/workbook-engine/analysis";
 type TabId = "viewer" | "assumptions" | "scenarios" | "sensitivity" | "dependencies" | "export" | "report";
 
 function Workbench() {
-  const { id } = useParams<{ id: string }>();
   const params = useSearchParams();
+  const id = params.get("id") ?? "wb-master";
   const wb = useWorkbench(id);
   const [tab, setTab] = useState<TabId>((params.get("tab") as TabId) ?? "assumptions");
   const [sheet, setSheet] = useState<string>("");

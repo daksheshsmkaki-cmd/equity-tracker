@@ -24,7 +24,7 @@ export default function ThesesPage() {
           const c = assumptionCounts(views);
           return (
             <Panel key={t.id} title={<span className="flex items-center gap-2"><span className="font-mono text-accent">{t.ticker}</span>{t.draft.title}</span>} actions={<><BasisBadge basis={t.dataBasis} /><Badge tone={t.status === "approved" ? "pos" : t.status === "closed" ? "muted" : "warn"}>{t.status}</Badge></>}>
-              <Link href={`/thesis/${t.id}`} className="block p-3 hover:bg-elevated/50 space-y-2">
+              <Link href={`/thesis/view?id=${t.id}`} className="block p-3 hover:bg-elevated/50 space-y-2">
                 <p className="text-sm text-muted line-clamp-2">{t.draft.summary}</p>
                 <div className="flex gap-4 text-xs font-mono">
                   <span>PT {fmtUsd(t.currentPriceTarget)}{t.baseline?.currentPriceTarget !== t.currentPriceTarget && <span className="text-subtle"> (orig {fmtUsd(t.baseline?.currentPriceTarget)})</span>}</span>

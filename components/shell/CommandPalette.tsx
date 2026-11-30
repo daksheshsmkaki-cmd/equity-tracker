@@ -1,4 +1,6 @@
 "use client";
+import { STATIC_SITE } from "@/lib/site";
+import { REAL_COMPANIES } from "@/lib/store/seed";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useAnalystContext } from "@/lib/store/context";
@@ -34,6 +36,7 @@ export function CommandPalette() {
   useEffect(() => {
     if (!paletteOpen || q.trim().length < 1) return setSecHits([]);
     const t = setTimeout(async () => {
+      if (STATIC_SITE) return setSecHits(REAL_COMPANIES.filter((c) => c.ticker.startsWith(q.trim().toUpperCase()) || c.name.toUpperCase().includes(q.trim().toUpperCase())).map((c) => ({ ticker: c.ticker, title: c.name, cik: c.cik })));
       try {
         const r = await fetch(`/api/sec/search?q=${encodeURIComponent(q.trim())}`);
         if (r.ok) setSecHits((await r.json()).results ?? []);
@@ -53,7 +56,7 @@ export function CommandPalette() {
       { id: "nav-overview", group: "Navigate", label: "Research Overview", run: go("/") },
       { id: "nav-coverage", group: "Navigate", label: "Coverage Universe", run: go("/coverage") },
       { id: "nav-lab", group: "Navigate", label: "Model Laboratory", hint: "⌘⇧M", run: go("/lab") },
-      { id: "nav-master", group: "Navigate", label: "Open Master Demonstration Model", run: go("/lab/wb-master") },
+      { id: "nav-master", group: "Navigate", label: "Open Master Demonstration Model", run: go("/lab/model?id=wb-master") },
       { id: "nav-native", group: "Navigate", label: "Native DCF / reverse DCF", run: go("/lab/native") },
       { id: "nav-charts", group: "Navigate", label: "Chart Builder", run: go("/charts") },
       { id: "nav-thesis", group: "Navigate", label: "Investment Theses", run: go("/thesis") },
@@ -70,15 +73,15 @@ export function CommandPalette() {
       { id: "cmd-sync", group: "Command", label: "Run monitoring pass", run: () => { const r = ws.sync(); toast(`${r.created} new alert(s)`, "pos"); setPalette(false); } },
       { id: "cmd-reset", group: "Command", label: "Reset demonstration workspace", run: () => { ws.reset(); toast("Demo workspace reset", "pos"); setPalette(false); router.push("/"); } },
     ];
-    const companies: Item[] = ws.coverage.map((c) => ({ id: `co-${c.ticker}`, group: "Coverage", label: `${c.ticker} — ${c.name}`, hint: c.dataBasis === "synthetic" ? "synthetic" : "SEC", run: go(`/company/${encodeURIComponent(c.ticker)}`) }));
+    const companies: Item[] = ws.coverage.map((c) => ({ id: `co-${c.ticker}`, group: "Coverage", label: `${c.ticker} — ${c.name}`, hint: c.dataBasis === "synthetic" ? "synthetic" : "SEC", run: go(`/company?t=${encodeURIComponent(c.ticker)}`) }));
     const metricItems: Item[] = METRICS.slice(0, 40).flatMap((m) => {
       const ticker = useAnalystContext.getState().ctx.ticker ?? "HCA";
-      return [{ id: `m-${m.id}`, group: "Metrics", label: `${m.label} — ${ticker}`, hint: m.statement, run: go(`/company/${encodeURIComponent(ticker)}?tab=financials&metric=${m.id}`) }];
+      return [{ id: `m-${m.id}`, group: "Metrics", label: `${m.label} — ${ticker}`, hint: m.statement, run: go(`/company?t=${encodeURIComponent(ticker)}&tab=financials&metric=${m.id}`) }];
     });
     const sec: Item[] = secHits
       .filter((h) => !ws.coverage.some((c) => c.ticker === h.ticker))
       .slice(0, 8)
-      .map((h) => ({ id: `sec-${h.ticker}`, group: "SEC EDGAR", label: `${h.ticker} — ${h.title}`, hint: "open from SEC", run: go(`/company/${encodeURIComponent(h.ticker)}`) }));
+      .map((h) => ({ id: `sec-${h.ticker}`, group: "SEC EDGAR", label: `${h.ticker} — ${h.title}`, hint: "open from SEC", run: go(`/company?t=${encodeURIComponent(h.ticker)}`) }));
     const ask: Item[] = q.trim().length > 8 ? [{ id: "ask", group: "Claude", label: `Ask Claude: “${q.trim()}”`, run: () => { askClaude(q.trim()); setPalette(false); } }] : [];
     return [...companies, ...sec, ...base, ...metricItems, ...ask];
   }, [ws, router, setPalette, setRight, secHits, q, askClaude]);

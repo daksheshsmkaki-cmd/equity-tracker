@@ -204,7 +204,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 .filter((c) => c.status !== "archived")
                 .slice(0, 8)
                 .map((c) => (
-                  <Link key={c.ticker} href={`/company/${encodeURIComponent(c.ticker)}`} className={cx("flex items-center justify-between text-sm hover:text-fg", pathname.includes(encodeURIComponent(c.ticker)) ? "text-fg" : "text-muted")}>
+                  <Link key={c.ticker} href={`/company?t=${encodeURIComponent(c.ticker)}`} className={cx("flex items-center justify-between text-sm hover:text-fg", pathname.includes(encodeURIComponent(c.ticker)) ? "text-fg" : "text-muted")}>
                     <span className="font-mono text-xs">{c.ticker}</span>
                     <span className="text-2xs text-subtle truncate ml-2">{c.dataBasis === "synthetic" ? "synthetic" : "SEC"}</span>
                   </Link>

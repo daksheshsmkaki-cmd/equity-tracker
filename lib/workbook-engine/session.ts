@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/site";
 import { get as idbGet, set as idbSet, del as idbDel } from "idb-keyval";
 import { readWorkbook } from "./reader";
 import { WorkbookEngine } from "./engine";
@@ -68,7 +69,7 @@ export async function deleteStoredWorkbook(id: string) {
 export function sampleRecord(id: string): WorkbookRecord | null {
   const s = SAMPLE_WORKBOOKS.find((w) => w.id === id);
   if (!s) return null;
-  return { id: s.id, name: s.name, origin: "sample", ticker: s.ticker, size: 0, sha256: "", uploadedAt: "", sampleUrl: `/sample-models/${s.name}` };
+  return { id: s.id, name: s.name, origin: "sample", ticker: s.ticker, size: 0, sha256: "", uploadedAt: "", sampleUrl: asset(`/sample-models/${s.name}`) };
 }
 
 export function openSession(id: string, uploaded?: Uint8Array, name?: string): Promise<WorkbookSession> {

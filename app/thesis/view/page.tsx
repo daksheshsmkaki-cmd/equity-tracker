@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
 import { CheckCircle2, Sparkles, Trash2 } from "lucide-react";
 import { PageHeader, useHydrated } from "@/components/shell/AppShell";
 import { Badge, BasisBadge, Callout, Empty, Field, Modal, Panel, Spinner, Tabs, toast } from "@/components/ui";
@@ -18,8 +18,16 @@ import type { EvidenceItem, ThesisContent } from "@/lib/store/types";
 
 type TabId = "monitor" | "thesis" | "earnings" | "rules" | "evidence" | "holding" | "versions";
 
-export default function ThesisDetail() {
-  const { id } = useParams<{ id: string }>();
+export default function ThesisDetailPage() {
+  return (
+    <Suspense fallback={<Spinner />}>
+      <ThesisDetail />
+    </Suspense>
+  );
+}
+
+function ThesisDetail() {
+  const id = useSearchParams().get("id") ?? "";
   const hydrated = useHydrated();
   const ws = useWorkspace();
   const quotes = useQuotes();

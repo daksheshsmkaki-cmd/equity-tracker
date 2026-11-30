@@ -21,13 +21,13 @@ test("public demo opens on the research workspace with coverage and alerts", asy
 });
 
 test("company financial statements (SEC) and one-year price chart with exports", async ({ page }) => {
-  await page.goto("/company/HCA?tab=financials");
+  await page.goto("/company?t=HCA&tab=financials");
   await expect(page.locator("tr", { hasText: "Revenue" }).first()).toContainText("64,968.0");
   const dl = page.waitForEvent("download");
   await page.getByRole("button", { name: "CSV", exact: true }).first().click();
   expect((await dl).suggestedFilename()).toMatch(/HCA_income_annual\.csv/);
 
-  await page.goto("/company/SYN.MHP?tab=chart");
+  await page.goto("/company?t=SYN.MHP&tab=chart");
   await expect(page.getByText("SYNTHETIC PRICES")).toBeVisible();
   await expect(page.locator("canvas").first()).toBeVisible();
   const dl2 = page.waitForEvent("download");
@@ -37,7 +37,7 @@ test("company financial statements (SEC) and one-year price chart with exports",
 
 test("model laboratory: edit an assumption, recalculate, compare scenarios, sensitivity, export with formulas", async ({ page }) => {
   await fresh(page);
-  await page.goto("/lab/wb-master");
+  await page.goto("/lab/model?id=wb-master");
   await expect(page.getByText("Implied share price (price target)").first()).toBeVisible();
   await expect(page.getByText(usd(expected.master.cases.base.sharePrice)).first()).toBeVisible();
   await page.getByRole("button", { name: "Controls" }).click();
@@ -68,7 +68,7 @@ test("model laboratory: edit an assumption, recalculate, compare scenarios, sens
 });
 
 test("Claude analyst (deterministic demo without API key) proposes edits that require approval", async ({ page }) => {
-  await page.goto("/lab/wb-master");
+  await page.goto("/lab/model?id=wb-master");
   await expect(page.getByText("Implied share price (price target)").first()).toBeVisible();
   await page.getByRole("button", { name: /What happens to my price target if revenue growth slows by 300 basis points/ }).click();
   await expect(page.getByText(/Deterministic demo response/)).toBeVisible();
@@ -84,7 +84,7 @@ test("create an investment thesis, configure a rule, and see holding-period revi
   await page.getByLabel("Thesis title").fill("Outpatient mix shift drives margin expansion");
   await page.getByPlaceholder(/Claim \(testable/).fill("EBITDA margin at least 17% by FY2027");
   await page.getByRole("button", { name: "Approve & save baseline" }).click();
-  await expect(page).toHaveURL(/\/thesis\/thesis_/);
+  await expect(page).toHaveURL(/\/thesis\/view\/?\?id=thesis_/);
   await expect(page.getByText("approved").first()).toBeVisible();
   await page.getByRole("tab", { name: /Rules/ }).click();
   await page.getByRole("button", { name: "Save rule" }).click();

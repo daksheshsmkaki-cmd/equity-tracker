@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/site";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
@@ -86,7 +87,7 @@ function LabInner() {
         </div>
         {error && <Callout tone="neg" title="Workbook could not be opened">{error}</Callout>}
         {preview && (
-          <Panel title={<span>Compatibility report · {preview.name}</span>} actions={<button className="btn-primary" onClick={() => router.push(`/lab/${preview.id}`)}>Open in Model Laboratory</button>}>
+          <Panel title={<span>Compatibility report · {preview.name}</span>} actions={<button className="btn-primary" onClick={() => router.push(`/lab/model?id=${preview.id}`)}>Open in Model Laboratory</button>}>
             <div className="p-3 space-y-2">
               <CompatibilityReport report={preview.engine.wb.report} />
               <div className="text-xs text-muted">
@@ -102,11 +103,11 @@ function LabInner() {
                 <div key={w.id} className="flex items-center gap-3 px-3 py-2">
                   <FileSpreadsheet size={14} className="text-pos shrink-0" />
                   <div className="min-w-0 flex-1">
-                    <Link href={`/lab/${w.id}`} className="text-sm hover:text-chart">{w.name}</Link>
+                    <Link href={`/lab/model?id=${w.id}`} className="text-sm hover:text-chart">{w.name}</Link>
                     <div className="text-xs text-muted truncate">{DESCRIPTIONS[w.id]}</div>
                   </div>
-                  <a className="btn-ghost" href={`/sample-models/${w.name}`} download title="Download original">.xlsx</a>
-                  <Link href={`/lab/${w.id}`} className="btn">Open</Link>
+                  <a className="btn-ghost" href={asset(`/sample-models/${w.name}`)} download title="Download original">.xlsx</a>
+                  <Link href={`/lab/model?id=${w.id}`} className="btn">Open</Link>
                 </div>
               ))}
             </div>
@@ -117,7 +118,7 @@ function LabInner() {
                 <div key={w.id} className="flex items-center gap-3 px-3 py-2">
                   <FileSpreadsheet size={14} className="text-chart shrink-0" />
                   <div className="min-w-0 flex-1">
-                    <Link href={`/lab/${w.id}`} className="text-sm hover:text-chart truncate block">{w.name}</Link>
+                    <Link href={`/lab/model?id=${w.id}`} className="text-sm hover:text-chart truncate block">{w.name}</Link>
                     <div className="text-2xs text-subtle font-mono">{(w.size / 1024).toFixed(0)} KB · sha256 {w.sha256.slice(0, 10)}… · {new Date(w.uploadedAt).toLocaleString()}</div>
                   </div>
                   <Badge tone="muted">private · this browser</Badge>

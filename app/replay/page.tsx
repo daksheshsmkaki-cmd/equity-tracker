@@ -261,7 +261,7 @@ export default function ReplayPage() {
               </tbody>
             </table>
           </div>
-          <div className="px-3 py-1.5 text-2xs text-subtle border-t border-border">Approved revisions: {Object.entries(approved).map(([k, v]) => `${k} → ${fmtPct(v, 2)}`).join(", ") || "none"}. The baseline thesis and original forecasts are never rewritten. <Link className="text-chart" href="/company/HCA">Open HCA in the research terminal</Link></div>
+          <div className="px-3 py-1.5 text-2xs text-subtle border-t border-border">Approved revisions: {Object.entries(approved).map(([k, v]) => `${k} → ${fmtPct(v, 2)}`).join(", ") || "none"}. The baseline thesis and original forecasts are never rewritten. <Link className="text-chart" href="/company?t=HCA">Open HCA in the research terminal</Link></div>
         </Panel>
       </div>
     </div>

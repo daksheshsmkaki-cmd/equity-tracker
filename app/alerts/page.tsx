@@ -66,7 +66,7 @@ function AlertsInner() {
           <Panel title={<span className="flex items-center gap-2"><Badge tone={severityTone(a.severity)}>{a.severity}</Badge>{a.title}</span>}>
             <div className="p-3 space-y-3 text-sm">
               <div className="grid md:grid-cols-2 gap-x-6 gap-y-1">
-                <Detail k="Company" v={<Link className="font-mono text-chart" href={`/company/${encodeURIComponent(a.ticker)}`}>{a.ticker}</Link>} />
+                <Detail k="Company" v={<Link className="font-mono text-chart" href={`/company?t=${encodeURIComponent(a.ticker)}`}>{a.ticker}</Link>} />
                 <Detail k="Category" v={a.category.replace(/_/g, " ")} />
                 <Detail k="Timestamp" v={fmtDate(a.createdAt)} />
                 <Detail k="Status" v={a.status} />
@@ -74,7 +74,7 @@ function AlertsInner() {
                 <Detail k="Expected" v={a.expected ?? "—"} />
                 <Detail k="Reporting period" v={a.period ?? "—"} />
                 <Detail k="Related assumption" v={a.assumptionId ? ws.forecasts.find((f) => f.id === a.assumptionId)?.label ?? a.assumptionId : "—"} />
-                <Detail k="Related thesis" v={thesis ? <Link className="text-chart" href={`/thesis/${thesis.id}`}>{thesis.draft.title}</Link> : "—"} />
+                <Detail k="Related thesis" v={thesis ? <Link className="text-chart" href={`/thesis/view?id=${thesis.id}`}>{thesis.draft.title}</Link> : "—"} />
                 <Detail k="Source" v={a.source ? (a.source.startsWith("http") ? <a className="text-chart" href={a.source} target="_blank" rel="noreferrer noopener">{a.source}</a> : a.source) : "—"} />
               </div>
               <div><div className="label">Explanation</div><div className="text-muted">{a.explanation}</div></div>

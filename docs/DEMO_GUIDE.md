@@ -1,6 +1,6 @@
 # Demo guide
 
-The app opens directly into the demo workspace; no sign-in. **Reset:** ⌘K → "Reset demonstration workspace".
+Live: https://daksheshsmkaki-cmd.github.io/equity-tracker/ — the app opens directly into the demo workspace; no sign-in. **Reset:** ⌘K → "Reset demonstration workspace".
 
 ## A. Interactive financial model (≈ 40 s)
 1. Overview → **Open sample model** (Master_Demonstration_Model.xlsx, fictional company).

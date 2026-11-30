@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useParams, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { FileSpreadsheet, Plus, Sparkles } from "lucide-react";
 import { PageHeader, useHydrated } from "@/components/shell/AppShell";
@@ -22,9 +22,8 @@ type TabId = "overview" | "financials" | "chart" | "comps" | "models" | "thesis"
 const PROFILE = ["Business model", "Revenue generation & segments", "Industry structure", "Competitive positioning", "Management & capital allocation"];
 
 function CompanyInner() {
-  const { ticker: raw } = useParams<{ ticker: string }>();
-  const ticker = decodeURIComponent(raw).toUpperCase();
   const params = useSearchParams();
+  const ticker = (params.get("t") ?? "SYN.MHP").toUpperCase();
   const hydrated = useHydrated();
   const ws = useWorkspace();
   const quotes = useQuotes();
@@ -165,12 +164,12 @@ function CompanyInner() {
           <Panel title="Financial models">
             <div className="divide-y divide-border">
               {models.map((m) => (
-                <Link key={m.id} href={`/lab/${m.id}`} className="flex items-center gap-2 px-3 py-2 hover:bg-elevated">
+                <Link key={m.id} href={`/lab/model?id=${m.id}`} className="flex items-center gap-2 px-3 py-2 hover:bg-elevated">
                   <FileSpreadsheet size={14} className="text-pos" /> {m.name} <Badge tone="warn">synthetic sample</Badge>
                 </Link>
               ))}
               {ws.workbooks.filter((w) => w.ticker === ticker).map((m) => (
-                <Link key={m.id} href={`/lab/${m.id}`} className="flex items-center gap-2 px-3 py-2 hover:bg-elevated">
+                <Link key={m.id} href={`/lab/model?id=${m.id}`} className="flex items-center gap-2 px-3 py-2 hover:bg-elevated">
                   <FileSpreadsheet size={14} className="text-chart" /> {m.name}
                 </Link>
               ))}
@@ -189,7 +188,7 @@ function CompanyInner() {
                 <div className="flex items-center gap-2">
                   <span className="text-md">{thesis.draft.title}</span>
                   <Badge tone={thesis.status === "approved" ? "pos" : "neutral"}>{thesis.status}</Badge>
-                  <Link className="btn ml-auto" href={`/thesis/${thesis.id}`}>Open thesis</Link>
+                  <Link className="btn ml-auto" href={`/thesis/view?id=${thesis.id}`}>Open thesis</Link>
                 </div>
                 <p className="text-sm text-muted">{thesis.draft.summary}</p>
               </div>

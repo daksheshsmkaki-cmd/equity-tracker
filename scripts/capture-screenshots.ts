@@ -9,13 +9,13 @@ fs.mkdirSync(OUT, { recursive: true });
 
 const shots: { name: string; url: string; before?: (p: import("@playwright/test").Page) => Promise<void> }[] = [
   { name: "01-research-overview", url: "/" },
-  { name: "02-model-lab-assumptions", url: "/lab/wb-master" },
-  { name: "03-model-lab-viewer", url: "/lab/wb-master?tab=viewer&cell=Revenue%20Build!F26" },
-  { name: "04-scenarios", url: "/lab/wb-master?tab=scenarios" },
-  { name: "05-sensitivity", url: "/lab/wb-master?tab=sensitivity" },
-  { name: "06-hca-financials", url: "/company/HCA?tab=financials" },
-  { name: "07-price-chart", url: "/company/SYN.MHP?tab=chart" },
-  { name: "08-comparables", url: "/company/SYN.MHP?tab=comps" },
+  { name: "02-model-lab-assumptions", url: "/lab/model?id=wb-master" },
+  { name: "03-model-lab-viewer", url: "/lab/model?id=wb-master&tab=viewer&cell=Revenue%20Build!F26" },
+  { name: "04-scenarios", url: "/lab/model?id=wb-master&tab=scenarios" },
+  { name: "05-sensitivity", url: "/lab/model?id=wb-master&tab=sensitivity" },
+  { name: "06-hca-financials", url: "/company?t=HCA&tab=financials" },
+  { name: "07-price-chart", url: "/company?t=SYN.MHP&tab=chart" },
+  { name: "08-comparables", url: "/company?t=SYN.MHP&tab=comps" },
   {
     name: "09-replay-q3-2024",
     url: "/replay",
@@ -23,10 +23,10 @@ const shots: { name: string; url: string; before?: (p: import("@playwright/test"
       for (let i = 0; i < 3; i++) await p.getByRole("button", { name: "Next step", exact: true }).click();
     },
   },
-  { name: "10-thesis-monitor", url: "/thesis/thesis-mhp" },
+  { name: "10-thesis-monitor", url: "/thesis/view?id=thesis-mhp" },
   {
     name: "11-claude-demo",
-    url: "/lab/wb-master",
+    url: "/lab/model?id=wb-master",
     before: async (p) => {
       await p.getByRole("button", { name: /What happens to my price target if revenue growth slows/ }).click();
       await p.getByText("Proposed cell edits").waitFor();

@@ -1,4 +1,5 @@
 "use client";
+import { STATIC_SITE } from "@/lib/site";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Bot, ChevronDown, ChevronRight, Send, ShieldCheck, Square, Wrench } from "lucide-react";
@@ -52,6 +53,10 @@ export function ClaudePanel() {
   const proposals = useProposals((s) => s.items);
 
   useEffect(() => {
+    if (STATIC_SITE) {
+      setStatus({ configured: false, model: null });
+      return;
+    }
     fetch("/api/claude")
       .then((r) => r.json())
       .then(setStatus)
@@ -137,7 +142,7 @@ export function ClaudePanel() {
   const onCellRef = (ref: string) => {
     const wb = ctx.workbookId ?? "wb-master";
     setCtx({ selectedCell: ref });
-    router.push(`/lab/${wb}?cell=${encodeURIComponent(ref)}`);
+    router.push(`/lab/model?id=${wb}&cell=${encodeURIComponent(ref)}`);
   };
 
   const pending = proposals.filter((p) => p.status === "pending");
@@ -354,7 +359,7 @@ function ProposalCard({ p }: { p: Proposal }) {
             });
             setStatus(p.id, "approved");
             toast("Scenario approved and saved. Original workbook unchanged.", "pos");
-            router.push(`/lab/${p.workbookId}?tab=scenarios`);
+            router.push(`/lab/model?id=${p.workbookId}&tab=scenarios`);
           }}
         >
           Approve & save scenario

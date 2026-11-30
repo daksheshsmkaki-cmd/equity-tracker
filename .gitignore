@@ -13,3 +13,6 @@ next-env.d.ts
 .data/
 .claude/
 .netlify/
+out/
+.api-parked/
+public/data/sec/

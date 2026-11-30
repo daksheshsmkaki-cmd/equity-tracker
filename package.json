@@ -25,7 +25,8 @@
     "worker:workbook": "tsx workers/workbook-calculation/server.ts",
     "worker:monitor": "tsx workers/disclosure-monitor/run.ts",
     "check:env": "tsx scripts/check-env.ts",
-    "verify": "npm run lint && npm run typecheck && npm run test && npm run build"
+    "verify": "npm run lint && npm run typecheck && npm run test && npm run build",
+    "build:pages": "node scripts/build-pages.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.14.0",

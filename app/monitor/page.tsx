@@ -23,7 +23,7 @@ export default function MonitorPage() {
       <PageHeader title="Assumption Monitor" sub="Investment logic expressed as monitorable conditions. Actuals update from observations; approved forecasts change only with analyst approval." actions={<Link className="btn" href="/replay">Historical replay</Link>} />
       <div className="px-4 space-y-3">
         {ws.theses.map((t) => (
-          <Panel key={t.id} title={<span className="flex items-center gap-2"><span className="font-mono text-accent">{t.ticker}</span><Link href={`/thesis/${t.id}`} className="hover:text-chart">{t.draft.title}</Link></span>} actions={<Badge tone={t.status === "approved" ? "pos" : "warn"}>{t.status}</Badge>}>
+          <Panel key={t.id} title={<span className="flex items-center gap-2"><span className="font-mono text-accent">{t.ticker}</span><Link href={`/thesis/view?id=${t.id}`} className="hover:text-chart">{t.draft.title}</Link></span>} actions={<Badge tone={t.status === "approved" ? "pos" : "warn"}>{t.status}</Badge>}>
             <AssumptionMonitorTable thesis={t} />
           </Panel>
         ))}

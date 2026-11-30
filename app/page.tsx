@@ -28,7 +28,7 @@ export default function OverviewPage() {
 
   const rows = ws.coverage.filter((c) => c.status !== "archived");
   const cols: Column<CoverageRecord>[] = [
-    { id: "ticker", header: "Ticker", value: (r) => r.ticker, cell: (r) => <Link className="font-mono text-chart hover:underline" href={`/company/${encodeURIComponent(r.ticker)}`}>{r.ticker}</Link> },
+    { id: "ticker", header: "Ticker", value: (r) => r.ticker, cell: (r) => <Link className="font-mono text-chart hover:underline" href={`/company?t=${encodeURIComponent(r.ticker)}`}>{r.ticker}</Link> },
     { id: "name", header: "Company", value: (r) => r.name, cell: (r) => <span className="truncate">{r.name}</span> },
     { id: "sector", header: "Sector", value: (r) => r.industry ?? r.sector, cell: (r) => <span className="text-muted">{r.industry ?? r.sector}</span> },
     { id: "status", header: "Research status", value: (r) => COVERAGE_STATUS_LABEL[r.status], cell: (r) => COVERAGE_STATUS_LABEL[r.status] },
@@ -88,13 +88,13 @@ export default function OverviewPage() {
         sub={`Workspace as of ${fmtDate(asOf)} · ${ws.mode === "demo" ? "public demonstration (data resets per browser)" : "private workspace"}`}
         actions={
           <>
-            <Link href="/lab/wb-master" className="btn-primary">
+            <Link href="/lab/model?id=wb-master" className="btn-primary">
               <FileSpreadsheet size={13} /> Open sample model
             </Link>
             <Link href="/replay" className="btn">
               <History size={13} /> HCA historical replay
             </Link>
-            <Link href="/company/SYN.MHP" className="btn">
+            <Link href="/company?t=SYN.MHP" className="btn">
               <Play size={13} /> Research terminal
             </Link>
           </>
@@ -152,7 +152,7 @@ export default function OverviewPage() {
           <Panel title="Holding period deadlines">
             <div className="divide-y divide-border">
               {deadlines.map(({ t, days }) => (
-                <Link key={t.id} href={`/thesis/${t.id}`} className="block px-3 py-2 hover:bg-elevated">
+                <Link key={t.id} href={`/thesis/view?id=${t.id}`} className="block px-3 py-2 hover:bg-elevated">
                   <div className="flex items-center gap-2 text-sm">
                     <span className="font-mono text-xs">{t.ticker}</span>
                     <span className="truncate">{t.draft.title}</span>
@@ -167,7 +167,7 @@ export default function OverviewPage() {
             <div className="border-t border-border px-3 py-2">
               <div className="label mb-1">Financial models</div>
               {[...ws.workbooks.slice(0, 3).map((w) => ({ id: w.id, name: w.name, tag: "uploaded" })), ...SAMPLE_WORKBOOKS.slice(0, 3).map((w) => ({ id: w.id, name: w.name, tag: "sample" }))].map((w) => (
-                <Link key={w.id} href={`/lab/${w.id}`} className="flex items-center gap-2 text-sm py-0.5 hover:text-fg text-muted">
+                <Link key={w.id} href={`/lab/model?id=${w.id}`} className="flex items-center gap-2 text-sm py-0.5 hover:text-fg text-muted">
                   <FileSpreadsheet size={12} /> <span className="truncate">{w.name}</span> <span className="text-2xs text-subtle ml-auto">{w.tag}</span>
                 </Link>
               ))}

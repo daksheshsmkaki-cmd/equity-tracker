@@ -1,6 +1,13 @@
 # Deployment
 
-Not yet deployed. These are the steps.
+## 0. GitHub Pages (live demo, deployed)
+https://daksheshsmkaki-cmd.github.io/equity-tracker/ — built by `.github/workflows/pages.yml` (`npm run build:pages`: static export with base path `/<repo>`, server routes excluded, SEC snapshots copied to `public/data/sec`). Smoke-test any build with:
+
+```bash
+npx tsx scripts/smoke-static.ts https://daksheshsmkaki-cmd.github.io/equity-tracker
+```
+
+The steps below are for the full app with server routes (not deployed).
 
 ## 1. Demo-only (no database)
 1. Push the repository to GitHub.

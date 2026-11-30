@@ -79,7 +79,7 @@ export function AssumptionMonitorTable({ thesis }: { thesis: Thesis }) {
                   </td>
                   <td className="td-num">{fmtBps(v.varianceBps)}</td>
                   <td><Badge tone={STATUS_TONE[v.status]}>{STATUS_LABEL[v.status]}</Badge>{v.latest?.basis === "synthetic" && <div className="text-2xs text-warn">synthetic</div>}</td>
-                  <td className="text-xs">{f.linkedCell ? <Link className="font-mono text-chart hover:underline" href={`/lab/${f.workbookId ?? "wb-master"}?cell=${encodeURIComponent(f.linkedCell)}`}>{f.linkedCell}</Link> : <span className="text-subtle">not linked</span>}</td>
+                  <td className="text-xs">{f.linkedCell ? <Link className="font-mono text-chart hover:underline" href={`/lab/model?id=${f.workbookId ?? "wb-master"}&cell=${encodeURIComponent(f.linkedCell)}`}>{f.linkedCell}</Link> : <span className="text-subtle">not linked</span>}</td>
                   <td className="whitespace-nowrap">
                     <button className="btn-ghost h-6" onClick={() => { setRevise(f); setVal(String(f.current)); setReason(""); }} title="Propose / approve forecast revision"><Pencil size={11} /></button>
                     <button className="btn-ghost h-6" onClick={() => applyToModel(f)} disabled={!f.linkedCell} title="Apply approved forecast to a linked model scenario"><FlaskConical size={11} /></button>
