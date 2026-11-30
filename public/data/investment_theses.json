@@ -1,0 +1,88 @@
+{
+  "_notice": "SYNTHETIC demonstration data for FICTIONAL companies. Not real market or company data.",
+  "theses": [
+    {
+      "id": "thesis-mhp",
+      "company": "SYN.MHP",
+      "title": "Facility expansion with reimbursement-led margin stability",
+      "summary": "Synthetic thesis for a fictional company: new facility openings and same-facility visit growth of ~3% drive ~10% revenue growth; reimbursement increases offset wage inflation, holding EBITDA margin near 14%.",
+      "status": "active",
+      "investmentDate": "2025-11-24",
+      "position": {
+        "entryDate": "2025-12-01",
+        "entryPrice": 40.61,
+        "horizonMonths": 12,
+        "originalReviewDate": "2026-12-01",
+        "currentReviewDate": "2026-12-01"
+      },
+      "initialPriceTarget": 66.11752336805651,
+      "currentPriceTarget": 66.11752336805651,
+      "marketExpectations": "Synthetic: market assumes visit growth slows to ~2% as post-pandemic demand normalises.",
+      "variantPerception": "Same-facility visits keep growing ~3% because new outpatient sites feed inpatient admissions.",
+      "risks": [
+        "Wage inflation above reimbursement increases",
+        "Medicaid redetermination reduces covered lives",
+        "Facility openings delayed by permitting"
+      ],
+      "invalidation": "Same-facility visit growth below 2.25% for two consecutive quarters.",
+      "pillars": [
+        {
+          "id": "mhp-p1",
+          "claim": "Same-facility visit growth ≥ 3.0%",
+          "linkedMetric": "same_facility_visit_growth",
+          "linkedCell": "Assumptions!F10",
+          "targetPeriod": "FY2026"
+        },
+        {
+          "id": "mhp-p2",
+          "claim": "EBITDA margin ≥ model forecast",
+          "linkedMetric": "ebitda_margin",
+          "linkedCell": "Operating Model!F18",
+          "targetPeriod": "FY2026"
+        },
+        {
+          "id": "mhp-p3",
+          "claim": "Revenue growth ≈ 11%",
+          "linkedMetric": "revenue_growth_yoy",
+          "linkedCell": "Income Statement!F6",
+          "targetPeriod": "FY2026"
+        }
+      ]
+    }
+  ],
+  "forecasts": [
+    {
+      "id": "mhp-f1",
+      "thesisId": "thesis-mhp",
+      "pillarId": "mhp-p1",
+      "metric": "same_facility_visit_growth",
+      "label": "Same-facility visit growth",
+      "original": 0.03,
+      "current": 0.03,
+      "unit": "%",
+      "linkedCell": "Assumptions!F10"
+    },
+    {
+      "id": "mhp-f2",
+      "thesisId": "thesis-mhp",
+      "pillarId": "mhp-p2",
+      "metric": "ebitda_margin",
+      "label": "EBITDA margin",
+      "original": 0.14227062886127642,
+      "current": 0.14227062886127642,
+      "unit": "%",
+      "linkedCell": "Operating Model!F18"
+    },
+    {
+      "id": "mhp-f3",
+      "thesisId": "thesis-mhp",
+      "pillarId": "mhp-p3",
+      "metric": "revenue_growth_yoy",
+      "label": "Revenue growth (YoY)",
+      "original": 0.11037952735207668,
+      "current": 0.11037952735207668,
+      "unit": "%",
+      "linkedCell": "Income Statement!F6"
+    }
+  ]
+}

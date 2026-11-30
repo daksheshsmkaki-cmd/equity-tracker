@@ -1,0 +1,46 @@
+{
+  "_notice": "SYNTHETIC demonstration data for FICTIONAL companies. Not real market or company data.",
+  "events": [
+    {
+      "id": "mhp-q1-2026",
+      "company": "SYN.MHP",
+      "type": "earnings_release",
+      "period": "Q1 2026",
+      "reportDate": "2026-03-31",
+      "filed": "2026-05-06",
+      "title": "Meridian Q1 2026 results (synthetic)",
+      "guidance": null
+    },
+    {
+      "id": "mhp-q2-2026",
+      "company": "SYN.MHP",
+      "type": "earnings_release",
+      "period": "Q2 2026",
+      "reportDate": "2026-06-30",
+      "filed": "2026-08-05",
+      "title": "Meridian Q2 2026 results (synthetic)",
+      "guidance": null
+    },
+    {
+      "id": "mhp-q3-2026",
+      "company": "SYN.MHP",
+      "type": "earnings_release",
+      "period": "Q3 2026",
+      "reportDate": "2026-09-30",
+      "filed": "2026-11-04",
+      "title": "Meridian Q3 2026 results (synthetic)",
+      "guidance": {
+        "metric": "revenue_growth_fy2026",
+        "previous": {
+          "low": 0.1,
+          "high": 0.115
+        },
+        "current": {
+          "low": 0.09,
+          "high": 0.1
+        },
+        "note": "Synthetic guidance cut"
+      }
+    }
+  ]
+}

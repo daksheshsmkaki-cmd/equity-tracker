@@ -1,0 +1,91 @@
+{
+  "_notice": "SYNTHETIC demonstration data for FICTIONAL companies. Not real market or company data.",
+  "rules": [
+    {
+      "id": "mhp-r1",
+      "name": "Visit growth > 75 bps below approved forecast",
+      "companyId": "SYN.MHP",
+      "thesisId": "thesis-mhp",
+      "assumptionId": "mhp-f1",
+      "condition": {
+        "kind": "variance",
+        "metric": "same_facility_visit_growth",
+        "against": "current",
+        "mode": "bps",
+        "op": "lt",
+        "threshold": -75,
+        "maxAgeDays": 140
+      },
+      "action": "thesis_review",
+      "severity": "high",
+      "enabled": true
+    },
+    {
+      "id": "mhp-r2",
+      "name": "EBITDA margin > 100 bps below forecast",
+      "companyId": "SYN.MHP",
+      "thesisId": "thesis-mhp",
+      "assumptionId": "mhp-f2",
+      "condition": {
+        "kind": "variance",
+        "metric": "ebitda_margin",
+        "against": "current",
+        "mode": "bps",
+        "op": "lt",
+        "threshold": -100,
+        "maxAgeDays": 140
+      },
+      "action": "model_review",
+      "severity": "medium",
+      "enabled": true
+    },
+    {
+      "id": "mhp-r3",
+      "name": "Revenue growth > 300 bps below forecast",
+      "companyId": "SYN.MHP",
+      "thesisId": "thesis-mhp",
+      "assumptionId": "mhp-f3",
+      "condition": {
+        "kind": "variance",
+        "metric": "revenue_growth_yoy",
+        "against": "current",
+        "mode": "bps",
+        "op": "lt",
+        "threshold": -300,
+        "maxAgeDays": 140
+      },
+      "action": "thesis_review",
+      "severity": "high",
+      "enabled": true
+    },
+    {
+      "id": "mhp-r4",
+      "name": "Holding period review within 30 days",
+      "companyId": "SYN.MHP",
+      "thesisId": "thesis-mhp",
+      "condition": {
+        "kind": "date",
+        "field": "holding_period_end",
+        "op": "within_days",
+        "days": 30
+      },
+      "action": "exit_review",
+      "severity": "medium",
+      "enabled": true
+    },
+    {
+      "id": "mhp-r5",
+      "name": "Price target reached (synthetic price ≤ 3 days old)",
+      "companyId": "SYN.MHP",
+      "thesisId": "thesis-mhp",
+      "condition": {
+        "kind": "price_target",
+        "op": "gte",
+        "maxStalenessDays": 3
+      },
+      "action": "investment_review",
+      "severity": "medium",
+      "enabled": true
+    }
+  ]
+}

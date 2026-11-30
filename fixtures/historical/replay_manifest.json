@@ -1,0 +1,222 @@
+{
+  "_notice": "Historical replay for HCA Healthcare, Inc. (NYSE: HCA). Reported figures come from SEC filings (financial_observations.json). The thesis, forecasts, rules, catalysts, valuation multiple and holding period below are ILLUSTRATIVE analyst inputs written for this demonstration. They are not GSIF research, not investment advice, and not a record of any real position.",
+  "id": "hca-2024-replay",
+  "company": { "ticker": "HCA", "name": "HCA Healthcare, Inc.", "cik": 860730, "sector": "Healthcare — Facilities" },
+  "researchDate": "2024-03-01",
+  "lookAheadPolicy": "At each step only observations with filed <= asOf are visible. Values are as originally reported.",
+  "historicalPeriods": ["FY2021", "FY2022", "FY2023"],
+  "position": {
+    "status": "illustrative_active",
+    "entryDate": "2024-03-04",
+    "entryPrice": null,
+    "entryPriceNote": "No authorised market price data is bundled. Price-based rules evaluate to UNKNOWN until an analyst enters a price from a licensed source.",
+    "horizonMonths": 12,
+    "originalReviewDate": "2025-03-04"
+  },
+  "thesis": {
+    "title": "Volume-led growth with labour-cost normalisation",
+    "summary": "Illustrative thesis: demand for acute-care services remains above pre-2020 trend while contract-labour usage normalises, allowing revenue growth above 6% with stable margins and continued per-share earnings growth from buybacks.",
+    "marketExpectations": "Illustrative: the market is assumed to price margin pressure from wage inflation persisting through 2024.",
+    "variantPerception": "Labour costs as a share of revenue fall back below 45% during 2024, protecting margins despite wage inflation.",
+    "risks": [
+      "Payer mix shift toward lower-reimbursement government programmes",
+      "Wage inflation re-accelerates or contract labour returns",
+      "Volume growth slows as post-pandemic catch-up demand fades",
+      "Regulatory changes to supplemental Medicaid payments"
+    ],
+    "invalidation": "Revenue growth falls more than 300 bps below the approved forecast while derived EBITDA margin is more than 100 bps below forecast in the same quarter.",
+    "pillars": [
+      {
+        "id": "p-growth",
+        "claim": "Revenue grows at least 6% in FY2024",
+        "reasoning": "Inpatient and outpatient volumes remain elevated; pricing contributes low-single-digit growth.",
+        "financialImplication": "FY2024 revenue of roughly $69.2bn (FY2023 $64.97bn × 1.065).",
+        "requiredEvidence": "Quarterly revenue growth vs prior-year quarter at or above forecast.",
+        "contradictoryEvidence": "Quarterly revenue growth below 5%.",
+        "linkedMetrics": ["revenue_growth_yoy"],
+        "targetPeriod": "FY2024"
+      },
+      {
+        "id": "p-labor",
+        "claim": "Salaries & benefits fall below 45% of revenue",
+        "reasoning": "Contract-labour premiums normalise as hiring and retention improve.",
+        "financialImplication": "~40 bps of margin support vs FY2023 (45.39%).",
+        "requiredEvidence": "Two consecutive quarters with salaries & benefits ≤ 45.0% of revenue.",
+        "contradictoryEvidence": "Labour ratio above 45.5% in any quarter.",
+        "linkedMetrics": ["labor_pct_revenue"],
+        "targetPeriod": "FY2024"
+      },
+      {
+        "id": "p-margin",
+        "claim": "Derived EBITDA margin holds near 20%",
+        "reasoning": "Labour normalisation offsets supply and professional-fee inflation.",
+        "financialImplication": "FY2024 derived EBITDA ≈ $13.8bn.",
+        "requiredEvidence": "Quarterly derived EBITDA margin within 100 bps of forecast.",
+        "contradictoryEvidence": "Quarterly derived EBITDA margin more than 100 bps below forecast.",
+        "linkedMetrics": ["ebitda_margin_derived"],
+        "targetPeriod": "FY2024"
+      },
+      {
+        "id": "p-eps",
+        "claim": "Diluted EPS grows at least 10% year over year",
+        "reasoning": "Operating income growth plus share repurchases.",
+        "financialImplication": "FY2024 diluted EPS above ~$20.9 (FY2023 $18.97 × 1.10).",
+        "requiredEvidence": "Quarterly diluted EPS growth vs prior-year quarter ≥ 10%.",
+        "contradictoryEvidence": "EPS growth below 5%.",
+        "linkedMetrics": ["eps_growth_yoy"],
+        "targetPeriod": "FY2024"
+      }
+    ]
+  },
+  "forecasts": [
+    { "id": "f-growth", "pillarId": "p-growth", "metric": "revenue_growth_yoy", "label": "Revenue growth (YoY)", "original": 0.065, "current": 0.065, "minimum": 0.05, "unit": "%", "tolerance": "−300 bps vs approved forecast", "linkedCell": "Assumptions!F10 (illustrative mapping)" },
+    { "id": "f-labor", "pillarId": "p-labor", "metric": "labor_pct_revenue", "label": "Salaries & benefits % of revenue", "original": 0.45, "current": 0.45, "unit": "%", "tolerance": "≤ 45.0%" },
+    { "id": "f-margin", "pillarId": "p-margin", "metric": "ebitda_margin_derived", "label": "Derived EBITDA margin", "original": 0.2, "current": 0.2, "unit": "%", "tolerance": "−100 bps vs approved forecast" },
+    { "id": "f-eps", "pillarId": "p-eps", "metric": "eps_growth_yoy", "label": "Diluted EPS growth (YoY)", "original": 0.1, "current": 0.1, "minimum": 0.05, "unit": "%", "tolerance": "≥ 5% floor" }
+  ],
+  "valuation": {
+    "method": "EV / derived EBITDA (illustrative)",
+    "multiple": 8.0,
+    "note": "Illustrative multiple chosen by the analyst for this demonstration — not a consensus or market multiple. Net debt = long-term debt (incl. current) − cash from the latest balance sheet known as of the step. Shares = latest diluted weighted-average shares.",
+    "baseRevenueMetricPeriod": "FY2023"
+  },
+  "rules": [
+    {
+      "id": "r-growth-shortfall",
+      "name": "Revenue growth > 300 bps below approved forecast",
+      "companyId": "HCA",
+      "thesisId": "hca-2024-replay",
+      "assumptionId": "f-growth",
+      "condition": { "kind": "variance", "metric": "revenue_growth_yoy", "against": "current", "mode": "bps", "op": "lt", "threshold": -300, "maxAgeDays": 140 },
+      "action": "thesis_review",
+      "severity": "high",
+      "enabled": true
+    },
+    {
+      "id": "r-labor-achieved",
+      "name": "Labour ratio ≤ 45.0% for two consecutive quarters",
+      "companyId": "HCA",
+      "thesisId": "hca-2024-replay",
+      "assumptionId": "f-labor",
+      "condition": { "kind": "consecutive", "periods": 2, "condition": { "kind": "compare", "metric": "labor_pct_revenue", "op": "lte", "target": { "kind": "const", "value": 0.45 } } },
+      "action": "mark_achieved",
+      "severity": "info",
+      "enabled": true
+    },
+    {
+      "id": "r-margin-breach",
+      "name": "Derived EBITDA margin > 100 bps below approved forecast",
+      "companyId": "HCA",
+      "thesisId": "hca-2024-replay",
+      "assumptionId": "f-margin",
+      "condition": { "kind": "variance", "metric": "ebitda_margin_derived", "against": "current", "mode": "bps", "op": "lt", "threshold": -100, "maxAgeDays": 140 },
+      "action": "model_review",
+      "severity": "medium",
+      "enabled": true
+    },
+    {
+      "id": "r-eps-floor",
+      "name": "EPS growth below 5% floor",
+      "companyId": "HCA",
+      "thesisId": "hca-2024-replay",
+      "assumptionId": "f-eps",
+      "condition": { "kind": "compare", "metric": "eps_growth_yoy", "op": "lt", "target": { "kind": "forecast", "which": "minimum" }, "maxAgeDays": 140 },
+      "action": "thesis_review",
+      "severity": "high",
+      "enabled": true
+    },
+    {
+      "id": "r-invalidation",
+      "name": "Thesis invalidation: growth shortfall AND margin breach",
+      "companyId": "HCA",
+      "thesisId": "hca-2024-replay",
+      "condition": {
+        "kind": "and",
+        "conditions": [
+          { "kind": "variance", "metric": "revenue_growth_yoy", "against": "current", "mode": "bps", "op": "lt", "threshold": -300, "maxAgeDays": 140 },
+          { "kind": "variance", "metric": "ebitda_margin_derived", "against": "current", "mode": "bps", "op": "lt", "threshold": -100, "maxAgeDays": 140 }
+        ]
+      },
+      "action": "thesis_review",
+      "severity": "high",
+      "enabled": true
+    },
+    {
+      "id": "r-holding-30d",
+      "name": "Holding period review within 30 days",
+      "companyId": "HCA",
+      "thesisId": "hca-2024-replay",
+      "condition": { "kind": "date", "field": "review_date", "op": "within_days", "days": 30 },
+      "action": "exit_review",
+      "severity": "medium",
+      "enabled": true
+    },
+    {
+      "id": "r-holding-expired",
+      "name": "Holding period expired",
+      "companyId": "HCA",
+      "thesisId": "hca-2024-replay",
+      "condition": { "kind": "date", "field": "review_date", "op": "passed" },
+      "action": "exit_review",
+      "severity": "high",
+      "enabled": true
+    },
+    {
+      "id": "r-price-target",
+      "name": "Price target reached (fresh market data only)",
+      "companyId": "HCA",
+      "thesisId": "hca-2024-replay",
+      "condition": { "kind": "price_target", "op": "gte", "maxStalenessDays": 3 },
+      "action": "investment_review",
+      "severity": "medium",
+      "enabled": true
+    }
+  ],
+  "catalysts": [
+    {
+      "id": "c-labor",
+      "name": "Labour-cost normalisation becomes visible",
+      "type": "financial_target",
+      "description": "Salaries & benefits fall to ≤ 45% of revenue for two consecutive quarters.",
+      "expectedStart": "2024-04-01",
+      "expectedEnd": "2024-10-31",
+      "linkedMetrics": ["labor_pct_revenue"],
+      "linkedRules": ["r-labor-achieved"],
+      "requiredEvidence": "Two consecutive 10-Q filings showing the ratio ≤ 45%.",
+      "expectedImpact": "~40 bps derived EBITDA margin support"
+    },
+    {
+      "id": "c-fy2024",
+      "name": "FY2024 annual report confirms ≥ 6% revenue growth",
+      "type": "earnings",
+      "description": "The FY2024 10-K confirms the growth pillar on a full-year basis.",
+      "expectedStart": "2025-02-01",
+      "expectedEnd": "2025-03-01",
+      "linkedMetrics": ["revenue_growth_yoy"],
+      "linkedRules": ["r-growth-shortfall"],
+      "requiredEvidence": "FY2024 revenue growth ≥ 6.0% in the 10-K."
+    },
+    {
+      "id": "c-cms",
+      "name": "CMS inpatient payment final rule for federal FY2025",
+      "type": "regulatory",
+      "description": "Annual Medicare inpatient rate update. Expected around August 2024. Equity Tracker has no CMS source integration, so occurrence must be verified by the analyst.",
+      "expectedStart": "2024-07-15",
+      "expectedEnd": "2024-08-31",
+      "linkedMetrics": [],
+      "linkedRules": [],
+      "requiredEvidence": "Analyst-attached CMS final rule fact sheet and estimated rate impact."
+    }
+  ],
+  "steps": [
+    { "id": "s0", "asOf": "2024-03-01", "title": "Initiate coverage", "description": "Thesis approved using FY2021–FY2023 reported results (10-K filed 2024-02-16). Baseline snapshot saved.", "eventId": null },
+    { "id": "s1", "asOf": "2024-05-02", "title": "Q1 2024 10-Q filed", "description": "First quarter of the forecast year.", "eventId": "q1-2024-10q" },
+    { "id": "s2", "asOf": "2024-07-29", "title": "Q2 2024 10-Q filed", "description": "Second consecutive quarter for the labour test.", "eventId": "q2-2024-10q" },
+    { "id": "s3", "asOf": "2024-10-31", "title": "Q3 2024 10-Q filed", "description": "Margin and growth both decelerate.", "eventId": "q3-2024-10q" },
+    { "id": "s4", "asOf": "2025-02-14", "title": "FY2024 10-K filed", "description": "Full-year results; holding-period review approaches.", "eventId": "fy2024-10k" },
+    { "id": "s5", "asOf": "2025-03-05", "title": "Holding period expires", "description": "Original 12-month horizon reached; exit review required.", "eventId": null }
+  ],
+  "suggestedRevisions": [
+    { "afterStep": "s3", "forecastId": "f-margin", "from": 0.2, "to": 0.196, "reasoning": "Illustrative: Q1–Q3 2024 derived margin averaged ~19.8% with Q3 at 18.66%; trim FY2024 forecast by 40 bps. Requires analyst approval." }
+  ]
+}

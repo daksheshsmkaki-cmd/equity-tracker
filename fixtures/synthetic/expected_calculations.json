@@ -1,0 +1,256 @@
+{
+  "_notice": "SYNTHETIC reference outputs for FICTIONAL companies, produced by an independent JavaScript implementation of the model logic (scripts/models). Used by automated tests.",
+  "generatedBy": "scripts/generate-sample-models.ts",
+  "master": {
+    "file": "Master_Demonstration_Model.xlsx",
+    "company": "Meridian Health Partners, Inc. (fictional)",
+    "valuationInputs": {
+      "wacc": 0.085,
+      "tg": 0.0275,
+      "exitMult": 10,
+      "perpWeight": 0.5,
+      "price": 58
+    },
+    "historicalFY2025": {
+      "facEnd": 130,
+      "vpf": 43.32,
+      "revPerVisit": 257.04,
+      "revPerAdm": 9.45,
+      "costPerFte": 84.04,
+      "shares": 84.94,
+      "cash": 170.9,
+      "ar": 442.8,
+      "inv": 41.5,
+      "otherCA": 60,
+      "ppe": 1175.1,
+      "goodwill": 650,
+      "ap": 100.1,
+      "accruedLiab": 136.6,
+      "otherCL": 90,
+      "debt": 1325,
+      "otherLTL": 150,
+      "equity": 738.6,
+      "openings": 6,
+      "g_sf": 0.026,
+      "mix": 0.04,
+      "opRate": 0.024,
+      "ipRate": 0.03,
+      "collect": 0.964,
+      "wage": 0.038,
+      "visits": 5501.4,
+      "admissions": 220.1,
+      "fte": 20320,
+      "rev": 3366.8,
+      "salaries": 1707.6,
+      "supplies": 505,
+      "other": 538.7,
+      "corp": 154.9,
+      "da": 151.5,
+      "intExp": 94.5,
+      "intInc": 5.2,
+      "taxes": 52.8,
+      "ni": 167.00000000000023,
+      "capex": 173,
+      "repay": 25,
+      "buyback": 50,
+      "dividends": 30,
+      "cfo": 300.6
+    },
+    "cases": {
+      "bear": {
+        "scenarioIndex": 1,
+        "sharePrice": 37.8978350637202,
+        "enterpriseValue": 4373.142110312394,
+        "equityValue": 3219.042110312394,
+        "pricePerpetuity": 34.0201285895594,
+        "priceExitMultiple": 41.775541537881004,
+        "upside": -0.3465890506255138,
+        "years": [
+          {
+            "period": "FY2026E",
+            "revenue": 3693.1532232671616,
+            "ebitda": 493.56847943058665,
+            "eps": 2.1716417480309373,
+            "ufcf": 219.5200761603398,
+            "cash": 181.82659616033982,
+            "netIncome": 182.21272413150893
+          },
+          {
+            "period": "FY2027E",
+            "revenue": 4025.471670515029,
+            "ebitda": 522.457988241053,
+            "eps": 2.361652506760492,
+            "ufcf": 223.72491115944155,
+            "cash": 197.86715371223704,
+            "netIncome": 195.7125863240421
+          },
+          {
+            "period": "FY2028E",
+            "revenue": 4351.625152263088,
+            "ebitda": 543.4198385019272,
+            "eps": 2.4868455949211103,
+            "ufcf": 244.88162827596295,
+            "cash": 236.09015309283905,
+            "netIncome": 203.51486815870607
+          },
+          {
+            "period": "FY2029E",
+            "revenue": 4672.580552230604,
+            "ebitda": 557.8601946865447,
+            "eps": 2.5623644445832365,
+            "ufcf": 248.60948037473008,
+            "cash": 279.5724889580859,
+            "netIncome": 207.044348566004
+          },
+          {
+            "period": "FY2030E",
+            "revenue": 4987.561340411058,
+            "ebitda": 566.156384245447,
+            "eps": 2.585367274344021,
+            "ufcf": 261.39627888713943,
+            "cash": 337.49302059346974,
+            "netIncome": 206.22850693272594
+          }
+        ]
+      },
+      "base": {
+        "scenarioIndex": 2,
+        "sharePrice": 66.11752336805651,
+        "enterpriseValue": 6770.122434882719,
+        "equityValue": 5616.02243488272,
+        "pricePerpetuity": 64.89499702663203,
+        "priceExitMultiple": 67.34004970948098,
+        "upside": 0.13995729944925017,
+        "years": [
+          {
+            "period": "FY2026E",
+            "revenue": 3738.425792688972,
+            "ebitda": 531.8681884770758,
+            "eps": 2.5000999699357362,
+            "ufcf": 241.98799030670065,
+            "cash": 204.29451030670066,
+            "netIncome": 209.77218113261483
+          },
+          {
+            "period": "FY2027E",
+            "revenue": 4124.847445606604,
+            "ebitda": 606.9152505282855,
+            "eps": 3.101369787416081,
+            "ufcf": 279.09017013318595,
+            "cash": 276.21259527487933,
+            "netIncome": 257.01372259674383
+          },
+          {
+            "period": "FY2028E",
+            "revenue": 4513.885532678652,
+            "ebitda": 682.0135040785062,
+            "eps": 3.7279555238681557,
+            "ufcf": 339.0362604124125,
+            "cash": 410.37650285955897,
+            "netIncome": 305.0830250543221
+          },
+          {
+            "period": "FY2029E",
+            "revenue": 4906.468080981714,
+            "ebitda": 758.679959807826,
+            "eps": 4.401398997609125,
+            "ufcf": 387.5306737495021,
+            "cash": 596.7537608742591,
+            "netIncome": 355.642145349571
+          },
+          {
+            "period": "FY2030E",
+            "revenue": 5301.733660279798,
+            "ebitda": 837.3532809617591,
+            "eps": 5.125204453810521,
+            "ufcf": 451.1161361602259,
+            "cash": 851.6258827824181,
+            "netIncome": 408.825188097301
+          }
+        ]
+      },
+      "bull": {
+        "scenarioIndex": 3,
+        "sharePrice": 82.83409829904375,
+        "enterpriseValue": 8190.028309520776,
+        "equityValue": 7035.928309520776,
+        "pricePerpetuity": 83.15644145645476,
+        "priceExitMultiple": 82.51175514163275,
+        "upside": 0.4281741086042026,
+        "years": [
+          {
+            "period": "FY2026E",
+            "revenue": 3765.7093382282296,
+            "ebitda": 554.0201734954362,
+            "eps": 2.689627570495819,
+            "ufcf": 254.89632871867147,
+            "cash": 217.20284871867148,
+            "netIncome": 225.6745924891261
+          },
+          {
+            "period": "FY2027E",
+            "revenue": 4185.3236617481025,
+            "ebitda": 656.109586133518,
+            "eps": 3.5311184783309972,
+            "ufcf": 311.1767717375026,
+            "cash": 321.5018454069598,
+            "netIncome": 292.62744118047425
+          },
+          {
+            "period": "FY2028E",
+            "revenue": 4613.600010961428,
+            "ebitda": 763.3093833428702,
+            "eps": 4.453880880387481,
+            "ufcf": 394.0107190724997,
+            "cash": 511.67280655473803,
+            "netIncome": 364.49025304097916
+          },
+          {
+            "period": "FY2029E",
+            "revenue": 5051.608537427386,
+            "ebitda": 877.302168472912,
+            "eps": 5.484275114761694,
+            "ufcf": 469.2256988864758,
+            "cash": 782.054645430662,
+            "netIncome": 443.1407760488445
+          },
+          {
+            "period": "FY2030E",
+            "revenue": 5498.6059856007,
+            "ebitda": 998.6685419247133,
+            "eps": 6.630721051269919,
+            "ufcf": 563.4734264219137,
+            "cash": 1153.508917768395,
+            "netIncome": 528.9166130710572
+          }
+        ]
+      }
+    },
+    "sensitivity": {
+      "description": "FY2026E same-facility visit growth lowered by 300 bps (Assumptions!F10) with base case",
+      "edit": {
+        "cell": "Assumptions!F10",
+        "from": 0.03,
+        "to": 0
+      },
+      "sharePrice": 54.347064597545995
+    }
+  },
+  "dcf": {
+    "file": "DCF_Valuation.xlsx",
+    "sharePrice": 37.17388373684225,
+    "enterpriseValue": 3389.4543383947475,
+    "ufcf": [
+      183.74239999999998,
+      201.125248,
+      218.83341719999999,
+      234.99553052850007,
+      249.2138228487599
+    ]
+  },
+  "scenario": {
+    "file": "Scenario_Analysis.xlsx",
+    "baseImpliedPrice": 48.57431309228189,
+    "baseIrr": 0.09397902373602696
+  }
+}

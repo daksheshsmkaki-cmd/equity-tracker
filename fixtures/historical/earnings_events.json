@@ -1,0 +1,49 @@
+{
+  "_notice": "Event dates are SEC filing dates of the periodic reports (the earnings press release may precede them).",
+  "events": [
+    {
+      "id": "q1-2024-10q",
+      "company": "HCA",
+      "type": "quarterly_report",
+      "period": "Q1 2024",
+      "reportDate": "2024-03-31",
+      "filed": "2024-05-02",
+      "title": "Q1 2024 results (10-Q)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/860730/000095017024052195/0000950170-24-052195-index.htm",
+      "accessionNumber": "0000950170-24-052195"
+    },
+    {
+      "id": "q2-2024-10q",
+      "company": "HCA",
+      "type": "quarterly_report",
+      "period": "Q2 2024",
+      "reportDate": "2024-06-30",
+      "filed": "2024-07-29",
+      "title": "Q2 2024 results (10-Q)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/860730/000095017024087322/0000950170-24-087322-index.htm",
+      "accessionNumber": "0000950170-24-087322"
+    },
+    {
+      "id": "q3-2024-10q",
+      "company": "HCA",
+      "type": "quarterly_report",
+      "period": "Q3 2024",
+      "reportDate": "2024-09-30",
+      "filed": "2024-10-31",
+      "title": "Q3 2024 results (10-Q)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/860730/000095017024119581/0000950170-24-119581-index.htm",
+      "accessionNumber": "0000950170-24-119581"
+    },
+    {
+      "id": "fy2024-10k",
+      "company": "HCA",
+      "type": "annual_report",
+      "period": "FY2024",
+      "reportDate": "2024-12-31",
+      "filed": "2025-02-14",
+      "title": "FY2024 results (10-K)",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/860730/000095017025020134/0000950170-25-020134-index.htm",
+      "accessionNumber": "0000950170-25-020134"
+    }
+  ]
+}

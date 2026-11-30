@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Equity Tracker design tokens (RGB triplets so Tailwind opacity modifiers work) */
+:root,
+[data-theme="dark"] {
+  --bg: 13 17 23;          /* #0D1117 */
+  --nav: 17 22 29;         /* #11161D */
+  --panel: 21 28 37;       /* #151C25 */
+  --elevated: 27 35 46;    /* #1B232E */
+  --border: 43 53 66;      /* #2B3542 */
+  --fg: 230 237 243;       /* #E6EDF3 */
+  --muted: 155 168 183;    /* #9BA8B7 */
+  --subtle: 100 116 139;   /* #64748B */
+  --accent: 216 161 93;    /* #D8A15D */
+  --pos: 62 175 131;       /* #3EAF83 */
+  --neg: 215 107 107;      /* #D76B6B */
+  --chart: 113 155 197;    /* #719BC5 */
+  --warn: 201 164 92;      /* #C9A45C */
+  --input: 120 162 255;    /* hardcode-input blue on dark */
+  --link: 98 185 120;      /* cross-sheet green on dark */
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: 246 247 249;
+  --nav: 236 239 243;
+  --panel: 255 255 255;
+  --elevated: 248 249 251;
+  --border: 214 219 226;
+  --fg: 22 27 34;
+  --muted: 82 94 110;
+  --subtle: 128 140 155;
+  --accent: 168 112 40;
+  --pos: 22 128 86;
+  --neg: 186 60 60;
+  --chart: 46 98 150;
+  --warn: 150 110 20;
+  --input: 0 0 220;
+  --link: 0 120 40;
+  color-scheme: light;
+}
+
+html, body { height: 100%; }
+body {
+  background: rgb(var(--bg));
+  color: rgb(var(--fg));
+  font-size: 13px;
+  line-height: 18px;
+  -webkit-font-smoothing: antialiased;
+}
+.num, .tabular { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+* { scrollbar-width: thin; scrollbar-color: rgb(var(--border)) transparent; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: rgb(var(--border)); border-radius: 4px; }
+::selection { background: rgb(var(--chart) / 0.35); }
+
+@layer components {
+  .panel { @apply bg-panel border border-border rounded; }
+  .panel-head { @apply flex items-center justify-between gap-2 px-3 h-8 border-b border-border text-sm font-medium text-fg; }
+  .btn { @apply inline-flex items-center gap-1.5 h-7 px-2.5 rounded border border-border bg-elevated text-sm text-fg hover:border-subtle disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap; }
+  .btn-primary { @apply btn bg-accent/15 border-accent/50 text-accent hover:bg-accent/25; }
+  .btn-ghost { @apply inline-flex items-center gap-1.5 h-7 px-2 rounded text-sm text-muted hover:text-fg hover:bg-elevated; }
+  .input { @apply h-7 px-2 rounded border border-border bg-bg text-sm text-fg placeholder:text-subtle focus:outline-none focus:border-chart; }
+  .label { @apply text-2xs uppercase tracking-wide text-subtle; }
+  .chip { @apply inline-flex items-center gap-1 h-5 px-1.5 rounded-sm text-2xs border; }
+  .tab { @apply h-8 px-3 text-sm text-muted border-b-2 border-transparent hover:text-fg; }
+  .tab-active { @apply text-fg border-accent; }
+  .tbl { @apply w-full border-collapse text-sm; }
+  .tbl th { @apply sticky top-0 z-10 bg-elevated text-2xs uppercase tracking-wide text-subtle font-medium text-left px-2 h-7 border-b border-border whitespace-nowrap; }
+  .tbl td { @apply px-2 h-7 border-b border-border/60 whitespace-nowrap; }
+  .tbl tr:hover td { @apply bg-elevated/60; }
+  .td-num { @apply text-right font-mono num; }
+}

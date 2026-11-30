@@ -1,0 +1,23 @@
+services:
+  web:
+    build: { context: ., target: web }
+    ports: ["3000:3000"]
+    env_file: [.env.local]
+    environment:
+      WORKBOOK_WORKER_URL: http://worker:8787
+    depends_on: [worker]
+
+  worker:
+    build: { context: ., target: worker }
+    env_file: [.env.local]
+    read_only: true
+    tmpfs: ["/tmp/work:size=256m"]
+    mem_limit: 1g
+    cpus: 1.0
+    pids_limit: 64
+    # The worker needs no outbound network access; keep it on an internal-only network.
+    networks: [internal, default]
+
+networks:
+  internal:
+    internal: true

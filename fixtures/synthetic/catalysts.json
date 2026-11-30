@@ -1,0 +1,49 @@
+{
+  "_notice": "SYNTHETIC demonstration data for FICTIONAL companies. Not real market or company data.",
+  "catalysts": [
+    {
+      "id": "mhp-c1",
+      "company": "SYN.MHP",
+      "thesisId": "thesis-mhp",
+      "name": "Three new facility openings in H2 2026",
+      "type": "facility_opening",
+      "expectedStart": "2026-07-01",
+      "expectedEnd": "2026-12-31",
+      "status": "in_progress",
+      "requiredEvidence": "Opening announcements and facility count in Q3/Q4 results",
+      "linkedMetrics": [
+        "facilities"
+      ],
+      "expectedImpact": "~$110mm FY2027E revenue"
+    },
+    {
+      "id": "mhp-c2",
+      "company": "SYN.MHP",
+      "thesisId": "thesis-mhp",
+      "name": "Commercial payer contract renewal",
+      "type": "contract",
+      "expectedStart": "2026-06-01",
+      "expectedEnd": "2026-09-30",
+      "status": "delayed",
+      "requiredEvidence": "Management confirmation of renewed rates",
+      "linkedMetrics": [
+        "ebitda_margin"
+      ],
+      "expectedImpact": "+50 bps reimbursement rate change"
+    },
+    {
+      "id": "mhp-c3",
+      "company": "SYN.MHP",
+      "thesisId": "thesis-mhp",
+      "name": "FY2026 results and FY2027 guidance",
+      "type": "earnings",
+      "expectedStart": "2027-02-15",
+      "expectedEnd": "2027-02-28",
+      "status": "pending",
+      "requiredEvidence": "FY2026 annual results",
+      "linkedMetrics": [
+        "revenue_growth_yoy"
+      ]
+    }
+  ]
+}

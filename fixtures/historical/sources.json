@@ -1,0 +1,90 @@
+{
+  "_notice": "Primary-source references for the HCA Healthcare historical replay. Values were retrieved from SEC EDGAR XBRL company facts.",
+  "company": {
+    "name": "HCA Healthcare, Inc.",
+    "ticker": "HCA",
+    "cik": 860730,
+    "sic": "Services-General Medical & Surgical Hospitals, NEC",
+    "fiscalYearEnd": "1231"
+  },
+  "retrievedAt": "2026-11-29",
+  "datasets": [
+    {
+      "title": "SEC XBRL company facts — HCA Healthcare",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000860730.json",
+      "publisher": "U.S. Securities and Exchange Commission"
+    },
+    {
+      "title": "SEC submissions — HCA Healthcare",
+      "url": "https://data.sec.gov/submissions/CIK0000860730.json",
+      "publisher": "U.S. Securities and Exchange Commission"
+    }
+  ],
+  "filings": [
+    {
+      "id": "fy2023-10k",
+      "title": "HCA Healthcare 10-K for period ended 2023-12-31",
+      "form": "10-K",
+      "period": "FY2023",
+      "reportDate": "2023-12-31",
+      "filed": "2024-02-16",
+      "accessionNumber": "0000950170-24-016524",
+      "indexUrl": "https://www.sec.gov/Archives/edgar/data/860730/000095017024016524/0000950170-24-016524-index.htm",
+      "documentUrl": "https://www.sec.gov/Archives/edgar/data/860730/000095017024016524/hca-20231231.htm",
+      "publisher": "HCA Healthcare, Inc. via SEC EDGAR",
+      "documentType": "annual_report"
+    },
+    {
+      "id": "q1-2024-10q",
+      "title": "HCA Healthcare 10-Q for period ended 2024-03-31",
+      "form": "10-Q",
+      "period": "Q1 2024",
+      "reportDate": "2024-03-31",
+      "filed": "2024-05-02",
+      "accessionNumber": "0000950170-24-052195",
+      "indexUrl": "https://www.sec.gov/Archives/edgar/data/860730/000095017024052195/0000950170-24-052195-index.htm",
+      "documentUrl": "https://www.sec.gov/Archives/edgar/data/860730/000095017024052195/hca-20240331.htm",
+      "publisher": "HCA Healthcare, Inc. via SEC EDGAR",
+      "documentType": "quarterly_report"
+    },
+    {
+      "id": "q2-2024-10q",
+      "title": "HCA Healthcare 10-Q for period ended 2024-06-30",
+      "form": "10-Q",
+      "period": "Q2 2024",
+      "reportDate": "2024-06-30",
+      "filed": "2024-07-29",
+      "accessionNumber": "0000950170-24-087322",
+      "indexUrl": "https://www.sec.gov/Archives/edgar/data/860730/000095017024087322/0000950170-24-087322-index.htm",
+      "documentUrl": "https://www.sec.gov/Archives/edgar/data/860730/000095017024087322/hca-20240630.htm",
+      "publisher": "HCA Healthcare, Inc. via SEC EDGAR",
+      "documentType": "quarterly_report"
+    },
+    {
+      "id": "q3-2024-10q",
+      "title": "HCA Healthcare 10-Q for period ended 2024-09-30",
+      "form": "10-Q",
+      "period": "Q3 2024",
+      "reportDate": "2024-09-30",
+      "filed": "2024-10-31",
+      "accessionNumber": "0000950170-24-119581",
+      "indexUrl": "https://www.sec.gov/Archives/edgar/data/860730/000095017024119581/0000950170-24-119581-index.htm",
+      "documentUrl": "https://www.sec.gov/Archives/edgar/data/860730/000095017024119581/hca-20240930.htm",
+      "publisher": "HCA Healthcare, Inc. via SEC EDGAR",
+      "documentType": "quarterly_report"
+    },
+    {
+      "id": "fy2024-10k",
+      "title": "HCA Healthcare 10-K for period ended 2024-12-31",
+      "form": "10-K",
+      "period": "FY2024",
+      "reportDate": "2024-12-31",
+      "filed": "2025-02-14",
+      "accessionNumber": "0000950170-25-020134",
+      "indexUrl": "https://www.sec.gov/Archives/edgar/data/860730/000095017025020134/0000950170-25-020134-index.htm",
+      "documentUrl": "https://www.sec.gov/Archives/edgar/data/860730/000095017025020134/hca-20241231.htm",
+      "publisher": "HCA Healthcare, Inc. via SEC EDGAR",
+      "documentType": "annual_report"
+    }
+  ]
+}
